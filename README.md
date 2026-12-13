@@ -299,12 +299,24 @@ For comprehensive guides, examples, and implementation patterns, visit our **[Wi
 ## Testing
 
 ```bash
-# Run login test
-npm run test:login
-
-# Run all tests
-npm test
+npm test        # unit tests, no panel needed
+npm run lint
 ```
+
+The numbered scripts in `test/` need a live panel and are not part of `npm test`.
+
+## Releasing
+
+1. Set `version` with `npm version <x.y.z> --no-git-tag-version` and move the
+   `[Unreleased]` changelog entries under it.
+2. Merge to `main`, then publish a GitHub release tagged `vx.y.z`.
+3. [`release.yml`](.github/workflows/release.yml) lints, tests, checks that the
+   tag matches `package.json` and publishes to npm.
+
+Publishing uses npm's
+[Trusted Publishing](https://docs.npmjs.com/trusted-publishers), so no npm token
+is stored. The package settings on npmjs.com must name this repository and the
+workflow file `release.yml`, with `npm publish` allowed.
 
 ## FAQ
 

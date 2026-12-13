@@ -9,13 +9,13 @@ A zero-runtime-dependency-beyond-axios Node.js client library (CommonJS) for the
 ## Commands
 
 ```bash
-npm run lint            # eslint over index.js and src/ — the only meaningful CI-style check
-npx jest test/unit      # run unit tests IF any exist under test/unit (mocked, no panel needed)
+npm run lint            # eslint over index.js and src/
+npm test                # jest unit tests under test/unit (mocked, no panel needed)
 ```
 
-- `npm test` is a no-op echo — there is **no** automated test suite wired to it.
+- CI (`.github/workflows/ci.yml`) runs lint and `npm test` on pull requests and `main`.
 - The numbered scripts in `test/` (`01_login.js` … `22_*.js`) are **interactive harness scripts** that export a function and require a *live 3x-ui panel* plus an external runner (not in this repo). They are not Jest suites; don't expect `npm test`/`npx jest` to exercise them meaningfully. The README's `npm run test:login` / "run all tests" instructions refer to scripts that no longer exist.
-- Jest is configured (`testMatch: **/test/**/*.js`), so when adding real unit tests, run them with an explicit path (e.g. `npx jest test/unit`) to avoid picking up the interactive scripts.
+- Jest's `testMatch` also matches the interactive scripts, so keep unit tests in `test/unit` and use `npm test`.
 
 ## Architecture
 
@@ -65,4 +65,4 @@ Releases are cut directly on `main`:
 1. Bump `version` in `package.json` (`npm version <x.y.z> --no-git-tag-version` also updates the lockfile).
 2. Move the `[Unreleased]` CHANGELOG section to the new version with today's date (Keep a Changelog format, semver).
 3. Commit `chore: release vX.Y.Z`, tag `vX.Y.Z`, push branch + tag.
-4. `gh release create vX.Y.Z` with notes; publishing to npm (`npm publish`) is a separate, manual step.
+4. `gh release create vX.Y.Z` with notes; `release.yml` then publishes to npm through Trusted Publishing (no token).

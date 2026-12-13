@@ -1,6 +1,6 @@
 {
   "name": "3xui-api-client",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "description": "Node.js API client for the 3x-ui panel (VLESS, VMess, Trojan, Shadowsocks, WireGuard, Reality) with automatic session management, credential generation, and full REST API coverage",
   "main": "index.js",
   "types": "index.d.ts",
@@ -12,8 +12,7 @@
     }
   },
   "scripts": {
-    "test": "echo \"No automated tests configured. Tests require a live panel environment.\"",
-    "test:jest": "jest",
+    "test": "jest test/unit",
     "lint": "eslint index.js src/",
     "prepublishOnly": "echo 'Skipping tests for publishing'"
   },

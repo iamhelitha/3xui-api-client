@@ -200,6 +200,52 @@ those work on v2 panels only, so use the modern methods above on v3.
 - `downloadCustomGeo(id)` - Download geo data
 - `updateAllCustomGeo()` - Update all geo data
 
+### Client and inbound routes (3x-ui v3)
+
+- `getInboundTrafficSnapshot(revision)` - Traffic counters of all inbounds, optionally since a revision
+- `getInboundsSlim()` - Inbounds without client details
+- `getInboundOptions()` - Inbound choices for pickers
+- `getAmneziaWgKernelReadiness()` - Whether the host can run AmneziaWG in the kernel
+- `getAllInboundLinks()` - Share links of every client
+- `bulkDeleteInbounds(ids)` - Delete several inbounds
+- `setInboundEnable(id, enable)` - Enable or disable an inbound
+- `setInboundSubSortIndex(id, subSortIndex)` - Set an inbound's position in subscriptions
+- `resetInboundTraffic(id)` - Zero an inbound's traffic counters
+- `deleteAllInboundClients(id)` - Delete every client of an inbound
+- `pushClientTraffics(data)` - Accept traffic totals from a master panel (node sync)
+- `getInboundFallbacks(id)` - Fallback rules of an inbound
+- `setInboundFallbacks(id, fallbacks)` - Replace an inbound's fallback rules
+- `getAttachCandidates(params = {})` - Clients that can be attached to inbounds (sourceId, inboundIds, search, group, page)
+- `getClientByQuery(email)` - One client, for emails that do not fit in a path
+- `getClientsBySubId(subId)` - Clients with a subscription ID
+- `getClientsByTgId(tgId)` - Clients with a Telegram ID
+- `previewClientRenewal(data)` - When a renewal schedule would next apply
+- `updateModernClientByQuery(email, data, options = {})` - Update a client whose email does not fit in a path
+- `deleteModernClientByQuery(email, options = {})` - Delete a client whose email does not fit in a path
+- `setClientExternalLinks(email, externalLinks)` - Replace a client's external links and subscriptions
+- `getWireguardDevices(email)` - A client's WireGuard devices
+- `addWireguardDevice(email, data)` - Add a WireGuard device
+- `setWireguardDeviceLimit(email, limit)` - Set how many WireGuard devices a client may have
+- `updateWireguardDevice(email, deviceId, data)` - Rename or enable a WireGuard device
+- `deleteWireguardDevice(email, deviceId)` - Delete a WireGuard device
+- `deleteOrphanClients()` - Delete clients attached to no inbound
+- `exportClients()` - Every client with credentials, in the form importClients takes
+- `importClients(items)` - Create clients from an exportClients result
+- `bulkEnableModernClients(emails)` - Enable several clients
+- `bulkDisableModernClients(emails)` - Disable several clients
+- `getBulkAttachStatus(id)` - Progress of a background bulk attach
+- `setGroupHosts(name, hostGroupIds)` - Limit a client group to host groups
+- `resetGroupTraffic(name)` - Zero the traffic of a group
+- `getClientHwids(email)` - A client's registered devices
+- `clearClientHwids(email)` - Forget all unblocked devices
+- `deleteClientHwid(email, hwidId)` - Remove one unblocked device
+- `setClientHwidBlocked(email, hwidId, blocked)` - Block or unblock a device
+- `getOnlinesByGuid()` - Online clients per node
+- `getClientIpsByGuid()` - Client IPs per node
+- `getActiveInbounds()` - Inbounds with active clients, per node
+- `getClientUsageHistory(email)` - A client's usage history
+- `generateHappLink(clientId)` - Happ subscription link for a client (by numeric ID)
+
 ### Server Management
 
 - `getServerStatus()` - Get CPU, RAM, uptime

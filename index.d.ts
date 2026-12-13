@@ -305,6 +305,13 @@ declare module '3xui-api-client' {
     keepAlive?: number;
   }
 
+  export interface UpdateClientOptions extends CredentialOptions {
+    /** Expiry as a Unix ms timestamp (0 = never). Do not combine with `expiryDays`. */
+    expiryTime?: number;
+    /** Expiry as days from now (0 = never). Do not combine with `expiryTime`. */
+    expiryDays?: number;
+  }
+
   export interface VLESSCredentials {
     id: string;
     email: string;
@@ -497,7 +504,7 @@ declare module '3xui-api-client' {
 
     // Enhanced Client Management
     addClientWithCredentials(inboundId: number, protocol: string, options?: CredentialOptions): Promise<any>;
-    updateClientWithCredentials(clientId: string, inboundId: number, options?: CredentialOptions): Promise<any>;
+    updateClientWithCredentials(clientId: string, inboundId: number, options?: UpdateClientOptions): Promise<any>;
 
     // Session Management
     getSessionStats(): Promise<any>;

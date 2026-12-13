@@ -726,10 +726,25 @@ class ThreeXUI {
      * @param {string} clientId - Client UUID/ID
      * @param {number} inboundId - Inbound ID
      * @param {Object} options - Update options
+     * @param {number} [options.expiryTime] - Expiry as a Unix ms timestamp (0 = never)
+     * @param {number} [options.expiryDays] - Expiry as days from now (0 = never).
+     *   Passing both expiryTime and expiryDays returns `success: false`.
      * @returns {Object} Update result
      */
     async updateClientWithCredentials(clientId, inboundId, options = {}) {
         try {
+            const { expiryTime, expiryDays } = options;
+            const hasExpiryTime = expiryTime !== undefined && expiryTime !== null;
+            const hasExpiryDays = expiryDays !== undefined && expiryDays !== null;
+            if (hasExpiryTime && hasExpiryDays) {
+                throw new Error('Pass either expiryTime or expiryDays, not both');
+            }
+            // NaN serializes to null, which would not be the expiry asked for.
+            if ((hasExpiryTime && !Number.isFinite(Number(expiryTime))) ||
+                (hasExpiryDays && !Number.isFinite(Number(expiryDays)))) {
+                throw new Error('expiryTime and expiryDays must be numbers');
+            }
+
             // First, get the current inbound to locate the client by its
             // VLESS/VMess UUID (id) or Trojan/Shadowsocks password.
             const inboundData = await this.getInbound(inboundId);
@@ -769,6 +784,13 @@ class ThreeXUI {
             // Convert bandwidth fields (GB to bytes)
             const convertedOptions = convertBandwidthFields(options);
 
+            let newExpiryTime = current.expiryTime;
+            if (hasExpiryTime) {
+                newExpiryTime = expiryTime;
+            } else if (hasExpiryDays) {
+                newExpiryTime = Number(expiryDays) === 0 ? 0 : Date.now() + (expiryDays * 24 * 60 * 60 * 1000);
+            }
+
             // Convert user-friendly options to API format, merged over the
             // full existing record so untouched fields are preserved as-is.
             // `id` (the read-only numeric row id from getClient()) and
@@ -780,7 +802,7 @@ class ThreeXUI {
                 email: convertedOptions.email || current.email,
                 limitIp: convertedOptions.limitIp !== undefined ? convertedOptions.limitIp : current.limitIp,
                 totalGB: convertedOptions.totalGB !== undefined ? convertedOptions.totalGB : current.totalGB,
-                expiryTime: convertedOptions.expiryDays ? Date.now() + (convertedOptions.expiryDays * 24 * 60 * 60 * 1000) : current.expiryTime,
+                expiryTime: newExpiryTime,
                 enable: convertedOptions.enable !== undefined ? convertedOptions.enable : current.enable,
                 flow: convertedOptions.flow || current.flow,
                 subId: convertedOptions.subId || current.subId
@@ -794,7 +816,9 @@ class ThreeXUI {
                 updatedOptions: processedOptions,
                 conversions: {
                     totalGB: convertedOptions.totalGB !== undefined ? `${options.totalGB} GB → ${convertedOptions.totalGB} bytes` : 'unchanged',
-                    expiryDays: convertedOptions.expiryDays ? `${convertedOptions.expiryDays} days → ${new Date(processedOptions.expiryTime).toISOString()}` : 'unchanged'
+                    expiryDays: hasExpiryDays
+                        ? `${expiryDays} days → ${newExpiryTime === 0 ? 'never' : new Date(newExpiryTime).toISOString()}`
+                        : 'unchanged'
                 }
             };
         } catch (error) {

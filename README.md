@@ -284,6 +284,61 @@ Host group and node updates replace the whole object, so send every field.
 - `deleteApiToken(id, expectedScope)` - Delete an API token
 - `setApiTokenEnabled(id, enabled, expectedScope)` - Enable or disable an API token
 
+### Xray, balancers and server routes (3x-ui v3)
+
+Outbound subscription and subscription balancer updates replace the whole
+object, so send every field.
+
+- `getXrayDefaultJsonConfig()` - The shipped Xray config template
+- `manageNord(action, data = {})` - NordVPN outbound actions (countries, servers, reg, data, del)
+- `managePia(action, data = {})` - Private Internet Access outbound actions
+- `testOutbounds(outbounds, options = {})` - Probe several outbounds at once
+- `getBalancerStatus(tags)` - Live state of routing balancers
+- `setBalancerOverride(tag, target)` - Force a balancer to one outbound; an empty target clears it
+- `testRoute(connection)` - Which outbound the router would pick
+- `getGeodataFiles()` - Geo databases on the panel host
+- `getGeodataCategories(params)` - Categories in a geo database
+- `getGeodataEntries(params)` - Rules in a geo category
+- `validateGeodata(tokens, kind)` - Routing tokens that do not resolve
+- `getOutboundSubscriptions()` - Subscriptions that supply outbounds
+- `addOutboundSubscription(data)` - Add an outbound subscription
+- `updateOutboundSubscription(id, data)` - Replace an outbound subscription
+- `deleteOutboundSubscription(id)` - Delete an outbound subscription
+- `refreshOutboundSubscription(id)` - Fetch a subscription again
+- `moveOutboundSubscription(id, direction)` - Change a subscription's priority
+- `parseOutboundSubscription(data)` - Preview a subscription URL without saving
+- `getSubBalancers()` - Balancers added to client subscriptions
+- `addSubBalancer(data)` - Add a subscription balancer
+- `updateSubBalancer(id, data)` - Replace a subscription balancer
+- `deleteSubBalancer(id)` - Delete a subscription balancer
+- `getRealityWatches()` - Watched REALITY inbounds
+- `getRealityWatch(inboundId)` - Watch state of one inbound
+- `saveRealityWatch(inboundId, data)` - Set spare targets and automatic replacement
+- `switchRealityTarget(inboundId, target)` - Move an inbound to another target
+- `testRealityTarget(target)` - Check a REALITY target with a real connection
+- `getOpenApiSpec()` - The panel's OpenAPI description
+- `getFail2banStatus()` - Fail2ban state
+- `getNetworkInterfaces()` - Network interfaces of the host
+- `getMetricHistory(metric, bucket)` - History of a host metric
+- `getOverviewHistory(bucket)` - History of the overview metrics
+- `getXrayMetricsState()` - Whether Xray metrics are available
+- `getXrayMetricsHistory(metric, bucket)` - History of an Xray metric
+- `getXrayObservatory()` - Outbound health from the Xray observatory
+- `getXrayObservatoryHistory(tag, bucket)` - Health history of one outbound
+- `getPanelUpdateInfo()` - Whether a newer panel release exists
+- `getPanelUpdateStatus()` - How the last panel update went
+- `getMigrationFile()` - Download the database in the other database format
+- `getNodeDescendants()` - Nodes below this panel
+- `updatePanel(dev = false)` - Update and restart the panel
+- `setUpdateChannel(dev)` - Choose stable or dev panel updates
+- `getAmneziaWgLogs(count, filter)` - AmneziaWG log lines
+- `getCertHash(source)` - SHA-256 of a certificate file or content
+- `getRemoteCertHash(server, allowPrivate)` - SHA-256 of a live server's certificate
+- `scanRealityTarget(data)` - Probe one REALITY target
+- `scanRealityTargets(targets)` - Probe and rank REALITY targets
+- `getServerClientIps()` - All recorded client IPs (node sync)
+- `mergeServerClientIps(ips)` - Merge client IPs from another panel (node sync)
+
 ### Server Management
 
 - `getServerStatus()` - Get CPU, RAM, uptime

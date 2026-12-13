@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Methods for the 3x-ui v3 client and inbound routes: enable and disable, bulk actions, fallbacks, export and import, WireGuard and HWID devices, external links and more.
 - Methods for host groups, node mTLS and restarts, notification tests and API tokens.
+- Methods for outbound subscriptions, geo data, routing tests and balancers, subscription balancers, REALITY watch, panel updates, certificate hashes and metrics.
 
 ### Fixed
 - `getOnlineClients`, `getLastOnline`, `getClientIps`, `clearClientIps`, `resetClientTraffic` and `createBackup` failed with `404` on 3x-ui v3. They now use the v3 route and fall back to the old one on older panels.

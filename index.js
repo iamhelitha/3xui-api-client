@@ -2294,6 +2294,267 @@ class ThreeXUI {
         return this._request('post', `/panel/api/setting/apiTokens/setEnabled/${encodeURIComponent(id)}`, { enabled, expectedScope });
     }
 
+    /** A route that answers with a file, or with a JSON refusal. */
+    async _getBinary(path) {
+        const response = await this._request('get', path, {}, {}, { responseType: 'arraybuffer' });
+        const data = Buffer.from(response);
+        if (data.length === 0 || data.subarray(0, 1).toString() === '{') {
+            throw new Error(`The panel did not return a file: ${data.toString().slice(0, 200)}`);
+        }
+        return data;
+    }
+
+    // --- Xray, balancers and server routes (3x-ui v3) ---
+
+    /** The shipped Xray config template */
+    getXrayDefaultJsonConfig() {
+        return this._request('get', '/panel/api/xray/getDefaultJsonConfig');
+    }
+
+    /** NordVPN outbound actions (countries, servers, reg, data, del) */
+    manageNord(action, data = {}) {
+        return this._postForm(`/panel/api/xray/nord/${encodeURIComponent(action)}`, data);
+    }
+
+    /** Private Internet Access outbound actions */
+    managePia(action, data = {}) {
+        return this._postForm(`/panel/api/xray/pia/${encodeURIComponent(action)}`, data);
+    }
+
+    /** Probe several outbounds at once */
+    testOutbounds(outbounds, options = {}) {
+        return this._postForm('/panel/api/xray/testOutbounds', {
+            outbounds: JSON.stringify(outbounds),
+            allOutbounds: options.allOutbounds && JSON.stringify(options.allOutbounds),
+            mode: options.mode
+        });
+    }
+
+    /** Live state of routing balancers */
+    getBalancerStatus(tags) {
+        return this._postForm('/panel/api/xray/balancerStatus', { tags: [].concat(tags).join(',') });
+    }
+
+    /** Force a balancer to one outbound; an empty target clears it */
+    setBalancerOverride(tag, target) {
+        return this._postForm('/panel/api/xray/balancerOverride', { tag, target });
+    }
+
+    /** Which outbound the router would pick */
+    testRoute(connection) {
+        return this._postForm('/panel/api/xray/routeTest', connection);
+    }
+
+    /** Geo databases on the panel host */
+    getGeodataFiles() {
+        return this._request('get', '/panel/api/xray/geodata/files');
+    }
+
+    /** Categories in a geo database */
+    getGeodataCategories(params) {
+        return this._request('get', `/panel/api/xray/geodata/categories${this._query(params)}`);
+    }
+
+    /** Rules in a geo category */
+    getGeodataEntries(params) {
+        return this._request('get', `/panel/api/xray/geodata/entries${this._query(params)}`);
+    }
+
+    /** Routing tokens that do not resolve */
+    validateGeodata(tokens, kind) {
+        return this._postForm('/panel/api/xray/geodata/validate', { tokens: [].concat(tokens).join(','), kind });
+    }
+
+    /** Subscriptions that supply outbounds */
+    getOutboundSubscriptions() {
+        return this._request('get', '/panel/api/xray/outbound-subs');
+    }
+
+    /** Add an outbound subscription */
+    addOutboundSubscription(data) {
+        return this._postForm('/panel/api/xray/outbound-subs', data);
+    }
+
+    /** Replace an outbound subscription */
+    updateOutboundSubscription(id, data) {
+        return this._postForm(`/panel/api/xray/outbound-subs/${encodeURIComponent(id)}`, data);
+    }
+
+    /** Delete an outbound subscription */
+    deleteOutboundSubscription(id) {
+        return this._request('delete', `/panel/api/xray/outbound-subs/${encodeURIComponent(id)}`);
+    }
+
+    /** Fetch a subscription again */
+    refreshOutboundSubscription(id) {
+        return this._request('post', `/panel/api/xray/outbound-subs/${encodeURIComponent(id)}/refresh`);
+    }
+
+    /** Change a subscription's priority */
+    moveOutboundSubscription(id, direction) {
+        return this._postForm(`/panel/api/xray/outbound-subs/${encodeURIComponent(id)}/move`, { dir: direction });
+    }
+
+    /** Preview a subscription URL without saving */
+    parseOutboundSubscription(data) {
+        return this._postForm('/panel/api/xray/outbound-subs/parse', data);
+    }
+
+    /** Balancers added to client subscriptions */
+    getSubBalancers() {
+        return this._request('get', '/panel/api/sub-balancers');
+    }
+
+    /** Add a subscription balancer */
+    addSubBalancer(data) {
+        return this._postForm('/panel/api/sub-balancers', data);
+    }
+
+    /** Replace a subscription balancer */
+    updateSubBalancer(id, data) {
+        return this._postForm(`/panel/api/sub-balancers/${encodeURIComponent(id)}`, data);
+    }
+
+    /** Delete a subscription balancer */
+    deleteSubBalancer(id) {
+        return this._request('delete', `/panel/api/sub-balancers/${encodeURIComponent(id)}`);
+    }
+
+    /** Watched REALITY inbounds */
+    getRealityWatches() {
+        return this._request('get', '/panel/api/realityWatch/list');
+    }
+
+    /** Watch state of one inbound */
+    getRealityWatch(inboundId) {
+        return this._request('get', `/panel/api/realityWatch/status/${encodeURIComponent(inboundId)}`);
+    }
+
+    /** Set spare targets and automatic replacement */
+    saveRealityWatch(inboundId, data) {
+        return this._request('post', `/panel/api/realityWatch/save/${encodeURIComponent(inboundId)}`, data);
+    }
+
+    /** Move an inbound to another target */
+    switchRealityTarget(inboundId, target) {
+        return this._request('post', `/panel/api/realityWatch/switch/${encodeURIComponent(inboundId)}`, { target });
+    }
+
+    /** Check a REALITY target with a real connection */
+    testRealityTarget(target) {
+        return this._request('post', '/panel/api/realityWatch/test', { target });
+    }
+
+    /** The panel's OpenAPI description */
+    getOpenApiSpec() {
+        return this._request('get', '/panel/api/openapi.json');
+    }
+
+    /** Fail2ban state */
+    getFail2banStatus() {
+        return this._request('get', '/panel/api/server/fail2banStatus');
+    }
+
+    /** Network interfaces of the host */
+    getNetworkInterfaces() {
+        return this._request('get', '/panel/api/server/networkInterfaces');
+    }
+
+    /** History of a host metric */
+    getMetricHistory(metric, bucket) {
+        return this._request('get', `/panel/api/server/history/${encodeURIComponent(metric)}/${encodeURIComponent(bucket)}`);
+    }
+
+    /** History of the overview metrics */
+    getOverviewHistory(bucket) {
+        return this._request('get', `/panel/api/server/overviewHistory/${encodeURIComponent(bucket)}`);
+    }
+
+    /** Whether Xray metrics are available */
+    getXrayMetricsState() {
+        return this._request('get', '/panel/api/server/xrayMetricsState');
+    }
+
+    /** History of an Xray metric */
+    getXrayMetricsHistory(metric, bucket) {
+        return this._request('get', `/panel/api/server/xrayMetricsHistory/${encodeURIComponent(metric)}/${encodeURIComponent(bucket)}`);
+    }
+
+    /** Outbound health from the Xray observatory */
+    getXrayObservatory() {
+        return this._request('get', '/panel/api/server/xrayObservatory');
+    }
+
+    /** Health history of one outbound */
+    getXrayObservatoryHistory(tag, bucket) {
+        return this._request('get', `/panel/api/server/xrayObservatoryHistory/${encodeURIComponent(tag)}/${encodeURIComponent(bucket)}`);
+    }
+
+    /** Whether a newer panel release exists */
+    getPanelUpdateInfo() {
+        return this._request('get', '/panel/api/server/getPanelUpdateInfo');
+    }
+
+    /** How the last panel update went */
+    getPanelUpdateStatus() {
+        return this._request('get', '/panel/api/server/getUpdateStatus');
+    }
+
+    /** Download the database in the other database format */
+    getMigrationFile() {
+        return this._getBinary('/panel/api/server/getMigration');
+    }
+
+    /** Nodes below this panel */
+    getNodeDescendants() {
+        return this._request('get', '/panel/api/server/descendants');
+    }
+
+    /** Update and restart the panel */
+    updatePanel(dev = false) {
+        return this._postForm('/panel/api/server/updatePanel', { dev });
+    }
+
+    /** Choose stable or dev panel updates */
+    setUpdateChannel(dev) {
+        return this._postForm('/panel/api/server/setUpdateChannel', { dev });
+    }
+
+    /** AmneziaWG log lines */
+    getAmneziaWgLogs(count, filter) {
+        return this._postForm(`/panel/api/server/amneziawglogs/${encodeURIComponent(count)}`, { filter });
+    }
+
+    /** SHA-256 of a certificate file or content */
+    getCertHash(source) {
+        return this._postForm('/panel/api/server/getCertHash', source);
+    }
+
+    /** SHA-256 of a live server's certificate */
+    getRemoteCertHash(server, allowPrivate) {
+        return this._postForm('/panel/api/server/getRemoteCertHash', { server, allowPrivate });
+    }
+
+    /** Probe one REALITY target */
+    scanRealityTarget(data) {
+        return this._postForm('/panel/api/server/scanRealityTarget', data);
+    }
+
+    /** Probe and rank REALITY targets */
+    scanRealityTargets(targets) {
+        return this._postForm('/panel/api/server/scanRealityTargets', { targets: [].concat(targets).join(',') });
+    }
+
+    /** All recorded client IPs (node sync) */
+    getServerClientIps() {
+        return this._request('get', '/panel/api/server/clientIps');
+    }
+
+    /** Merge client IPs from another panel (node sync) */
+    mergeServerClientIps(ips) {
+        return this._request('post', '/panel/api/server/clientIps', ips);
+    }
+
     // Security Methods
 
     /**

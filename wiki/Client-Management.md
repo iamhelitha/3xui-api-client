@@ -1,5 +1,7 @@
 # Client Management Guide
 
+> **3x-ui v3:** `addClient`, `updateClient`, `deleteClient`, `deleteClientByEmail`, `updateClientTraffic`, `getClientTrafficsById`, `resetAllClientTraffics` and `deleteDepletedClients` work on v2 panels only. On v3 use the [Modern API](Modern-API.md). `getClientIps`, `clearClientIps` and `getClientTrafficsByEmail` work on both.
+
 ✅ **Status**: Fully tested and working with v3.0
 
 This guide covers **legacy client management** (the `/panel/api/inbounds/` endpoints that work on all 3x-ui versions) with automatic credential generation, security validation, and bulk operations.

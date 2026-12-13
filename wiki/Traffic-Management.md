@@ -1,5 +1,7 @@
 # Traffic Management Guide
 
+> **3x-ui v3:** `resetAllClientTraffics` and `deleteDepletedClients` work on v2 panels only. On v3 use `bulkResetTrafficModernClients` for chosen clients, and `deleteDepletedModernClients`, which covers every inbound. `resetClientTraffic` and `resetAllTraffics` work on both.
+
 ✅ **Status**: Fully tested and working
 
 This guide covers all traffic management operations using the 3xui-api-client library. Traffic management includes monitoring, resetting, and managing data usage for individual clients and entire inbounds.

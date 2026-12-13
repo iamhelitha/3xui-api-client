@@ -1,6 +1,6 @@
 # 3xui-api-client Documentation
 
-Welcome to the documentation for **3xui-api-client v3.2.0** — a Node.js client library for managing 3x-ui VPN panels. Supports both **API token authentication** (3x-ui v3.0.2+) and legacy cookie-based login, with 124 API routes, built-in credential generation, session management, and enterprise security.
+Welcome to the documentation for **3xui-api-client v3.3.0** — a Node.js client library for managing 3x-ui VPN panels. Supports both **API token authentication** (3x-ui v3.0.2+) and legacy cookie-based login, covering 207 of the 210 routes of 3x-ui 3.12.0, built-in credential generation, session management, and enterprise security.
 
 ## Quick Start
 
@@ -36,6 +36,14 @@ const inbounds = await client.getInbounds();
 
 ---
 
+## What's New in v3.3.0
+
+- **125 new methods** for 3x-ui v3 panels: hosts, REALITY watch, outbound subscriptions, balancers, devices, export and import, API tokens and more. See the [v3 API Reference](V3-API-Reference.md).
+- **Old methods work on v3 again** where v3 has a replacement: `getOnlineClients`, `getLastOnline`, `getClientIps`, `clearClientIps`, `resetClientTraffic` and `createBackup`.
+- **`updateClientWithCredentials`** now applies `expiryTime`, and rejects `expiryTime` together with `expiryDays`.
+
+---
+
 ## What's New in v3.1.0
 
 ### 🔄 Dual Panel Support
@@ -66,6 +74,7 @@ new ThreeXUI(url, { token: 'api-token' })
 | Guide | Description |
 |-------|-------------|
 | [Authentication Guide](Authentication-Guide.md) | Cookie login, API token auth, session management, security |
+| [v3 API Reference](V3-API-Reference.md) | Every method added in 3.3.0 |
 | [Modern API Guide](Modern-API.md) | All 48 new routes — Clients, Groups, Nodes, Custom Geo |
 | [Inbound Management](Inbound-Management.md) | Create and manage VPN server inbounds |
 | [Client Management](Client-Management.md) | User accounts, credential generation, bulk operations |
@@ -140,12 +149,15 @@ await client.getNodeHistory(id, metric, bucket)
 await client.addNode(data)
 await client.updateNode(id, data)
 await client.deleteNode(id)
-await client.setNodeEnable(id)
+await client.setNodeEnable(id, enable) // pass true or false
 await client.testNode(data)
 await client.probeNode(id)
 ```
 
-### Modern API — Custom Geo
+### Modern API — Custom Geo (older panels only)
+
+3x-ui v3 removed custom geo files.
+
 ```javascript
 await client.getCustomGeos()
 await client.getGeoAliases()
@@ -166,13 +178,13 @@ await client.deleteInbound(id)
 await client.importInbounds(inbounds) // accepts a single config or an array; returns an array of results
 ```
 
-### Clients — Legacy API (older Vue-based panels only)
-> ⚠️ **v3.x panels (React-based) have removed these `/panel/api/inbounds/*`
-> client routes** - use the [Modern Client API](#clients--modern-api) instead
-> (`addModernClient`, `updateModernClient`, `deleteModernClient`,
-> `getClientTraffic`, `getModernClientIps`, `clearModernClientIps`,
-> `getModernLastOnline`, `getOnlines`, etc). These legacy methods only work on
-> older, pre-v3.x panels.
+### Clients — Legacy API
+On 3x-ui v3, `getClientTrafficsByEmail`, `getClientIps`, `clearClientIps`,
+`getLastOnline` and `getOnlineClients` use the v3 routes. `addClient`,
+`updateClient`, `deleteClient`, `deleteClientByEmail`, `updateClientTraffic` and
+`getClientTrafficsById` work on v2 panels only; use the
+[Modern Client API](#modern-api--clients-3x-ui-v3x) on v3.
+
 ```javascript
 await client.addClient(config)
 await client.updateClient(clientId, config)
@@ -195,7 +207,7 @@ await client.updateClientWithCredentials(clientId, inboundId, options)
 ```javascript
 await client.resetAllTraffics() // all 3x-ui versions - resets traffic for ALL clients
 
-// Legacy API - older Vue-based panels only (removed in v3.x, use Modern API equivalents)
+// resetClientTraffic works on v2 and v3; the other two work on v2 panels only
 await client.resetClientTraffic(inboundId, email)
 await client.resetAllClientTraffics(inboundId)
 await client.deleteDepletedClients(inboundId)

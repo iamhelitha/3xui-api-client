@@ -2,6 +2,8 @@
 
 This guide covers the 48 new API routes added in v3.1.0 for 3x-ui v3.x panels. These routes use the `/panel/api/clients/`, `/panel/api/nodes/`, and `/panel/api/custom-geo/` endpoints.
 
+> Version 3.3.0 added many more v3 methods: see the [v3 API Reference](V3-API-Reference.md).
+
 > **Version requirement**: These routes require 3x-ui v3.x or later. For older panels, use the [legacy API methods](Client-Management.md) under `/panel/api/inbounds/`.
 
 ## Table of Contents
@@ -416,7 +418,7 @@ const result = await client.deleteNode(2);
 ```javascript
 const result = await client.setNodeEnable(2, false); // explicitly disable
 const result2 = await client.setNodeEnable(2, true);  // explicitly enable
-const result3 = await client.setNodeEnable(2);        // toggles the current state
+// Always pass true or false: on v3, calling it without the second argument disables the node.
 // POST /panel/api/nodes/setEnable/2
 // Body (when `enable` is a boolean): { enable: true|false }
 // Returns: { success: true, msg: "Update node", obj: null }
@@ -550,6 +552,8 @@ const result = await client.getWebCertFiles();
 ---
 
 ## Custom Geo
+
+> 3x-ui v3 removed custom geo files. These methods work on older panels only.
 
 Custom Geo lets you define and manage custom geographic IP/domain lists used in Xray routing rules.
 

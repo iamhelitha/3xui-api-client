@@ -1,5 +1,7 @@
 # Use Cases Guide
 
+> **3x-ui v3:** some examples use `deleteClient` and `deleteDepletedClients`, which work on v2 panels only. On v3 use `deleteModernClient` and `deleteDepletedModernClients` (every inbound at once).
+
 ✅ **Status**: Fully tested and working with v3.0
 
 This guide provides comprehensive real-world use cases and implementation examples for 3xui-api-client v3.0. Each use case showcases credential generation, API token auth, modern API routes, security enhancements, and integration patterns.

@@ -726,6 +726,74 @@ declare module '3xui-api-client' {
     /** Happ subscription link for a client (by numeric ID) */
     generateHappLink(clientId: number): Promise<ModernApiResponse<any>>;
 
+    // --- Hosts, nodes, settings and API tokens (3x-ui v3) ---
+    /** Host groups of all inbounds */
+    getHosts(): Promise<ModernApiResponse<any>>;
+    /** Every host row with its numeric ID */
+    getHostsRaw(): Promise<ModernApiResponse<any>>;
+    /** One host group */
+    getHostGroup(groupId: string): Promise<ModernApiResponse<any>>;
+    /** Host groups of an inbound */
+    getInboundHosts(inboundId: number): Promise<ModernApiResponse<any>>;
+    /** Tags used by hosts */
+    getHostTags(): Promise<ModernApiResponse<any>>;
+    /** Add a host group */
+    addHostGroup(data: object): Promise<ModernApiResponse<any>>;
+    /** Replace a host group */
+    updateHostGroup(groupId: string, data: object): Promise<ModernApiResponse<any>>;
+    /** Delete a host group */
+    deleteHostGroup(groupId: string): Promise<ModernApiResponse<any>>;
+    /** Enable or disable a host group */
+    setHostGroupEnable(groupId: string, enable: boolean): Promise<ModernApiResponse<any>>;
+    /** Set the order of host groups */
+    reorderHostGroups(ids: string[]): Promise<ModernApiResponse<any>>;
+    /** Add a host group to several inbounds */
+    bulkAddHostGroups(data: object): Promise<ModernApiResponse<any>>;
+    /** Enable or disable several host groups */
+    bulkSetHostGroupsEnable(ids: string[], enable: boolean): Promise<ModernApiResponse<any>>;
+    /** Delete several host groups */
+    bulkDeleteHostGroups(ids: string[]): Promise<ModernApiResponse<any>>;
+    /** This panel's mTLS certificate authority */
+    getNodeMtlsCa(): Promise<ModernApiResponse<any>>;
+    /** Trust a master panel's certificate authority */
+    trustNodeMtlsCa(caCert: string): Promise<ModernApiResponse<any>>;
+    /** Reload the mTLS client certificate */
+    reloadNodeMtlsClient(): Promise<ModernApiResponse<any>>;
+    /** Web certificate paths on a node */
+    getNodeWebCert(id: number): Promise<ModernApiResponse<any>>;
+    /** Certificate fingerprint of a node */
+    getNodeCertFingerprint(data: object): Promise<ModernApiResponse<any>>;
+    /** Inbounds of a node from its connection details */
+    getRemoteNodeInbounds(data: object): Promise<ModernApiResponse<any>>;
+    /** Restart Xray on a node */
+    restartNodeXray(id: number): Promise<ModernApiResponse<any>>;
+    /** Restart a node's panel */
+    restartNodePanel(id: number): Promise<ModernApiResponse<any>>;
+    /** Update the panel on several nodes */
+    updateNodePanels(ids: number[], dev?: boolean): Promise<ModernApiResponse<any>>;
+    /** Shipped default settings */
+    getFactoryDefaultSettings(): Promise<ModernApiResponse<any>>;
+    /** Check a regular expression the way the panel reads it */
+    validateRegex(regex: string): Promise<ModernApiResponse<any>>;
+    /** Test the saved SMTP settings */
+    testSmtp(): Promise<ModernApiResponse<any>>;
+    /** Send a test Telegram message */
+    testTelegramBot(): Promise<ModernApiResponse<any>>;
+    /** What the configured bot can do */
+    getTelegramBotCapabilities(): Promise<ModernApiResponse<any>>;
+    /** Send a test Discord message */
+    testDiscordBot(): Promise<ModernApiResponse<any>>;
+    /** Send a test WeChat notification */
+    testWechat(): Promise<ModernApiResponse<any>>;
+    /** API tokens, without their values */
+    getApiTokens(): Promise<ModernApiResponse<any>>;
+    /** Create an API token; its value is returned only once */
+    createApiToken(data: { name: string; scope?: string; expiresAt?: number }): Promise<ModernApiResponse<any>>;
+    /** Delete an API token */
+    deleteApiToken(id: number, expectedScope?: string): Promise<ModernApiResponse<any>>;
+    /** Enable or disable an API token */
+    setApiTokenEnabled(id: number, enabled: boolean, expectedScope?: string): Promise<ModernApiResponse<any>>;
+
     // Server Management
     getServerStatus(): Promise<any>;
     /**

@@ -2127,6 +2127,173 @@ class ThreeXUI {
         return this._request('post', `/panel/api/clients/happLink/${encodeURIComponent(clientId)}`);
     }
 
+    // --- Hosts, nodes, settings and API tokens (3x-ui v3) ---
+
+    /** Host groups of all inbounds */
+    getHosts() {
+        return this._request('get', '/panel/api/hosts/list');
+    }
+
+    /** Every host row with its numeric ID */
+    getHostsRaw() {
+        return this._request('get', '/panel/api/hosts/raw');
+    }
+
+    /** One host group */
+    getHostGroup(groupId) {
+        return this._request('get', `/panel/api/hosts/get/${encodeURIComponent(groupId)}`);
+    }
+
+    /** Host groups of an inbound */
+    getInboundHosts(inboundId) {
+        return this._request('get', `/panel/api/hosts/byInbound/${encodeURIComponent(inboundId)}`);
+    }
+
+    /** Tags used by hosts */
+    getHostTags() {
+        return this._request('get', '/panel/api/hosts/tags');
+    }
+
+    /** Add a host group */
+    addHostGroup(data) {
+        return this._request('post', '/panel/api/hosts/add', data);
+    }
+
+    /** Replace a host group */
+    updateHostGroup(groupId, data) {
+        return this._request('post', `/panel/api/hosts/update/${encodeURIComponent(groupId)}`, data);
+    }
+
+    /** Delete a host group */
+    deleteHostGroup(groupId) {
+        return this._request('post', `/panel/api/hosts/del/${encodeURIComponent(groupId)}`);
+    }
+
+    /** Enable or disable a host group */
+    setHostGroupEnable(groupId, enable) {
+        return this._request('post', `/panel/api/hosts/setEnable/${encodeURIComponent(groupId)}`, { enable });
+    }
+
+    /** Set the order of host groups */
+    reorderHostGroups(ids) {
+        return this._request('post', '/panel/api/hosts/reorder', { ids });
+    }
+
+    /** Add a host group to several inbounds */
+    bulkAddHostGroups(data) {
+        return this._request('post', '/panel/api/hosts/bulk/add', data);
+    }
+
+    /** Enable or disable several host groups */
+    bulkSetHostGroupsEnable(ids, enable) {
+        return this._request('post', '/panel/api/hosts/bulk/setEnable', { ids, enable });
+    }
+
+    /** Delete several host groups */
+    bulkDeleteHostGroups(ids) {
+        return this._request('post', '/panel/api/hosts/bulk/del', { ids });
+    }
+
+    /** This panel's mTLS certificate authority */
+    getNodeMtlsCa() {
+        return this._request('post', '/panel/api/nodes/mtls/ca');
+    }
+
+    /** Trust a master panel's certificate authority */
+    trustNodeMtlsCa(caCert) {
+        return this._request('post', '/panel/api/nodes/mtls/trustCA', { caCert });
+    }
+
+    /** Reload the mTLS client certificate */
+    reloadNodeMtlsClient() {
+        return this._request('post', '/panel/api/nodes/mtls/reloadClient');
+    }
+
+    /** Web certificate paths on a node */
+    getNodeWebCert(id) {
+        return this._request('get', `/panel/api/nodes/webCert/${encodeURIComponent(id)}`);
+    }
+
+    /** Certificate fingerprint of a node */
+    getNodeCertFingerprint(data) {
+        return this._request('post', '/panel/api/nodes/certFingerprint', data);
+    }
+
+    /** Inbounds of a node from its connection details */
+    getRemoteNodeInbounds(data) {
+        return this._request('post', '/panel/api/nodes/inbounds', data);
+    }
+
+    /** Restart Xray on a node */
+    restartNodeXray(id) {
+        return this._request('post', `/panel/api/nodes/restartXray/${encodeURIComponent(id)}`);
+    }
+
+    /** Restart a node's panel */
+    restartNodePanel(id) {
+        return this._request('post', `/panel/api/nodes/restartPanel/${encodeURIComponent(id)}`);
+    }
+
+    /** Update the panel on several nodes */
+    updateNodePanels(ids, dev = false) {
+        return this._request('post', '/panel/api/nodes/updatePanel', { ids, dev });
+    }
+
+    /** Shipped default settings */
+    getFactoryDefaultSettings() {
+        return this._request('post', '/panel/api/setting/factoryDefaults');
+    }
+
+    /** Check a regular expression the way the panel reads it */
+    validateRegex(regex) {
+        return this._request('post', '/panel/api/setting/validateRegex', { regex });
+    }
+
+    /** Test the saved SMTP settings */
+    testSmtp() {
+        return this._request('post', '/panel/api/setting/testSmtp');
+    }
+
+    /** Send a test Telegram message */
+    testTelegramBot() {
+        return this._request('post', '/panel/api/setting/testTgBot');
+    }
+
+    /** What the configured bot can do */
+    getTelegramBotCapabilities() {
+        return this._request('post', '/panel/api/setting/tgBotCapabilities');
+    }
+
+    /** Send a test Discord message */
+    testDiscordBot() {
+        return this._request('post', '/panel/api/setting/testDiscord');
+    }
+
+    /** Send a test WeChat notification */
+    testWechat() {
+        return this._request('post', '/panel/api/setting/testWechat');
+    }
+
+    /** API tokens, without their values */
+    getApiTokens() {
+        return this._request('get', '/panel/api/setting/apiTokens');
+    }
+
+    /** Create an API token; its value is returned only once */
+    createApiToken(data) {
+        return this._request('post', '/panel/api/setting/apiTokens/create', data);
+    }
+
+    /** Delete an API token */
+    deleteApiToken(id, expectedScope) {
+        return this._request('post', `/panel/api/setting/apiTokens/delete/${encodeURIComponent(id)}`, { expectedScope });
+    }
+
+    /** Enable or disable an API token */
+    setApiTokenEnabled(id, enabled, expectedScope) {
+        return this._request('post', `/panel/api/setting/apiTokens/setEnabled/${encodeURIComponent(id)}`, { enabled, expectedScope });
+    }
+
     // Security Methods
 
     /**

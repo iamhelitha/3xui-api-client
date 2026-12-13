@@ -246,6 +246,44 @@ those work on v2 panels only, so use the modern methods above on v3.
 - `getClientUsageHistory(email)` - A client's usage history
 - `generateHappLink(clientId)` - Happ subscription link for a client (by numeric ID)
 
+### Hosts, nodes, settings and API tokens (3x-ui v3)
+
+Host group and node updates replace the whole object, so send every field.
+
+- `getHosts()` - Host groups of all inbounds
+- `getHostsRaw()` - Every host row with its numeric ID
+- `getHostGroup(groupId)` - One host group
+- `getInboundHosts(inboundId)` - Host groups of an inbound
+- `getHostTags()` - Tags used by hosts
+- `addHostGroup(data)` - Add a host group
+- `updateHostGroup(groupId, data)` - Replace a host group
+- `deleteHostGroup(groupId)` - Delete a host group
+- `setHostGroupEnable(groupId, enable)` - Enable or disable a host group
+- `reorderHostGroups(ids)` - Set the order of host groups
+- `bulkAddHostGroups(data)` - Add a host group to several inbounds
+- `bulkSetHostGroupsEnable(ids, enable)` - Enable or disable several host groups
+- `bulkDeleteHostGroups(ids)` - Delete several host groups
+- `getNodeMtlsCa()` - This panel's mTLS certificate authority
+- `trustNodeMtlsCa(caCert)` - Trust a master panel's certificate authority
+- `reloadNodeMtlsClient()` - Reload the mTLS client certificate
+- `getNodeWebCert(id)` - Web certificate paths on a node
+- `getNodeCertFingerprint(data)` - Certificate fingerprint of a node
+- `getRemoteNodeInbounds(data)` - Inbounds of a node from its connection details
+- `restartNodeXray(id)` - Restart Xray on a node
+- `restartNodePanel(id)` - Restart a node's panel
+- `updateNodePanels(ids, dev = false)` - Update the panel on several nodes
+- `getFactoryDefaultSettings()` - Shipped default settings
+- `validateRegex(regex)` - Check a regular expression the way the panel reads it
+- `testSmtp()` - Test the saved SMTP settings
+- `testTelegramBot()` - Send a test Telegram message
+- `getTelegramBotCapabilities()` - What the configured bot can do
+- `testDiscordBot()` - Send a test Discord message
+- `testWechat()` - Send a test WeChat notification
+- `getApiTokens()` - API tokens, without their values
+- `createApiToken(data)` - Create an API token; its value is returned only once
+- `deleteApiToken(id, expectedScope)` - Delete an API token
+- `setApiTokenEnabled(id, enabled, expectedScope)` - Enable or disable an API token
+
 ### Server Management
 
 - `getServerStatus()` - Get CPU, RAM, uptime

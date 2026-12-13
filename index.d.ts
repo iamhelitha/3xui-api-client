@@ -665,7 +665,7 @@ declare module '3xui-api-client' {
     getInboundFallbacks(id: number): Promise<ModernApiResponse<any>>;
     /** Replace an inbound's fallback rules */
     setInboundFallbacks(id: number, fallbacks: object[]): Promise<ModernApiResponse<any>>;
-    /** Clients that can be attached to inbounds (sourceId, inboundIds, search, group, page) */
+    /** Clients that can be attached to inbounds; needs sourceId or inboundIds (also search, group, page) */
     getAttachCandidates(params?: Record<string, unknown>): Promise<ModernApiResponse<any>>;
     /** One client, for emails that do not fit in a path */
     getClientByQuery(email: string): Promise<ModernApiResponse<any>>;
@@ -793,6 +793,106 @@ declare module '3xui-api-client' {
     deleteApiToken(id: number, expectedScope?: string): Promise<ModernApiResponse<any>>;
     /** Enable or disable an API token */
     setApiTokenEnabled(id: number, enabled: boolean, expectedScope?: string): Promise<ModernApiResponse<any>>;
+
+    // --- Xray, balancers and server routes (3x-ui v3) ---
+    /** The shipped Xray config template */
+    getXrayDefaultJsonConfig(): Promise<ModernApiResponse<any>>;
+    /** NordVPN outbound actions (countries, servers, reg, data, del) */
+    manageNord(action: string, data?: Record<string, unknown>): Promise<ModernApiResponse<any>>;
+    /** Private Internet Access outbound actions */
+    managePia(action: string, data?: Record<string, unknown>): Promise<ModernApiResponse<any>>;
+    /** Probe several outbounds at once */
+    testOutbounds(outbounds: object[], options?: { allOutbounds?: object[]; mode?: string }): Promise<ModernApiResponse<any>>;
+    /** Live state of routing balancers */
+    getBalancerStatus(tags: string[]): Promise<ModernApiResponse<any>>;
+    /** Force a balancer to one outbound; an empty target clears it */
+    setBalancerOverride(tag: string, target: string): Promise<ModernApiResponse<any>>;
+    /** Which outbound the router would pick */
+    testRoute(connection: { domain?: string; ip?: string; port?: number; network?: string; protocol?: string; inboundTag?: string; email?: string }): Promise<ModernApiResponse<any>>;
+    /** Geo databases on the panel host */
+    getGeodataFiles(): Promise<ModernApiResponse<any>>;
+    /** Categories in a geo database */
+    getGeodataCategories(params: { file: string; q?: string; offset?: number; limit?: number }): Promise<ModernApiResponse<any>>;
+    /** Rules in a geo category */
+    getGeodataEntries(params: { file: string; code: string; q?: string; offset?: number; limit?: number }): Promise<ModernApiResponse<any>>;
+    /** Routing tokens that do not resolve */
+    validateGeodata(tokens: string[], kind: 'domain' | 'ip'): Promise<ModernApiResponse<any>>;
+    /** Subscriptions that supply outbounds */
+    getOutboundSubscriptions(): Promise<ModernApiResponse<any>>;
+    /** Add an outbound subscription */
+    addOutboundSubscription(data: Record<string, unknown>): Promise<ModernApiResponse<any>>;
+    /** Replace an outbound subscription */
+    updateOutboundSubscription(id: number, data: Record<string, unknown>): Promise<ModernApiResponse<any>>;
+    /** Delete an outbound subscription */
+    deleteOutboundSubscription(id: number): Promise<ModernApiResponse<any>>;
+    /** Fetch a subscription again */
+    refreshOutboundSubscription(id: number): Promise<ModernApiResponse<any>>;
+    /** Change a subscription's priority */
+    moveOutboundSubscription(id: number, direction: 'up' | 'down'): Promise<ModernApiResponse<any>>;
+    /** Preview a subscription URL without saving */
+    parseOutboundSubscription(data: { url: string; userAgent?: string; allowPrivate?: boolean; allowInsecure?: boolean }): Promise<ModernApiResponse<any>>;
+    /** Balancers added to client subscriptions */
+    getSubBalancers(): Promise<ModernApiResponse<any>>;
+    /** Add a subscription balancer */
+    addSubBalancer(data: Record<string, unknown>): Promise<ModernApiResponse<any>>;
+    /** Replace a subscription balancer */
+    updateSubBalancer(id: number, data: Record<string, unknown>): Promise<ModernApiResponse<any>>;
+    /** Delete a subscription balancer */
+    deleteSubBalancer(id: number): Promise<ModernApiResponse<any>>;
+    /** Watched REALITY inbounds */
+    getRealityWatches(): Promise<ModernApiResponse<any>>;
+    /** Watch state of one inbound */
+    getRealityWatch(inboundId: number): Promise<ModernApiResponse<any>>;
+    /** Set spare targets and automatic replacement */
+    saveRealityWatch(inboundId: number, data: { auto: boolean; spares: string[] }): Promise<ModernApiResponse<any>>;
+    /** Move an inbound to another target */
+    switchRealityTarget(inboundId: number, target: string): Promise<ModernApiResponse<any>>;
+    /** Check a REALITY target with a real connection */
+    testRealityTarget(target: string): Promise<ModernApiResponse<any>>;
+    /** The panel's OpenAPI description */
+    getOpenApiSpec(): Promise<any>;
+    /** Fail2ban state */
+    getFail2banStatus(): Promise<ModernApiResponse<any>>;
+    /** Network interfaces of the host */
+    getNetworkInterfaces(): Promise<ModernApiResponse<any>>;
+    /** History of a host metric */
+    getMetricHistory(metric: string, bucket: number): Promise<ModernApiResponse<any>>;
+    /** History of the overview metrics */
+    getOverviewHistory(bucket: number): Promise<ModernApiResponse<any>>;
+    /** Whether Xray metrics are available */
+    getXrayMetricsState(): Promise<ModernApiResponse<any>>;
+    /** History of an Xray metric */
+    getXrayMetricsHistory(metric: string, bucket: number): Promise<ModernApiResponse<any>>;
+    /** Outbound health from the Xray observatory */
+    getXrayObservatory(): Promise<ModernApiResponse<any>>;
+    /** Health history of one outbound */
+    getXrayObservatoryHistory(tag: string, bucket: number): Promise<ModernApiResponse<any>>;
+    /** Whether a newer panel release exists */
+    getPanelUpdateInfo(): Promise<ModernApiResponse<any>>;
+    /** How the last panel update went */
+    getPanelUpdateStatus(): Promise<ModernApiResponse<any>>;
+    /** Download the database in the other database format */
+    getMigrationFile(): Promise<Buffer>;
+    /** Nodes below this panel */
+    getNodeDescendants(): Promise<ModernApiResponse<any>>;
+    /** Update and restart the panel */
+    updatePanel(dev?: boolean): Promise<ModernApiResponse<any>>;
+    /** Choose stable or dev panel updates */
+    setUpdateChannel(dev: boolean): Promise<ModernApiResponse<any>>;
+    /** AmneziaWG log lines */
+    getAmneziaWgLogs(count: number, filter?: string): Promise<ModernApiResponse<any>>;
+    /** SHA-256 of a certificate file or content */
+    getCertHash(source: { certFile?: string; certContent?: string }): Promise<ModernApiResponse<any>>;
+    /** SHA-256 of a live server's certificate */
+    getRemoteCertHash(server: string, allowPrivate?: boolean): Promise<ModernApiResponse<any>>;
+    /** Probe one REALITY target */
+    scanRealityTarget(data: { target: string; sni?: string; xver?: number; allowPrivate?: boolean }): Promise<ModernApiResponse<any>>;
+    /** Probe and rank REALITY targets */
+    scanRealityTargets(targets: string | string[]): Promise<ModernApiResponse<any>>;
+    /** All recorded client IPs (node sync) */
+    getServerClientIps(): Promise<ModernApiResponse<any>>;
+    /** Merge client IPs from another panel (node sync) */
+    mergeServerClientIps(ips: object[]): Promise<ModernApiResponse<any>>;
 
     // Server Management
     getServerStatus(): Promise<any>;

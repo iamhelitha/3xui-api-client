@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `getOnlineClients`, `getLastOnline`, `getClientIps`, `clearClientIps`, `resetClientTraffic` and `createBackup` failed with `404` on 3x-ui v3. They now use the v3 route and fall back to the old one on older panels.
+
+### Changed
+- Methods whose route 3x-ui v3 removed say so, and what to use instead, when they get a `404`. They are marked `@deprecated` in the types.
+
 ## [3.3.0] - 2026-12-13
 
 ### Fixed

@@ -200,6 +200,90 @@ those work on v2 panels only, so use the modern methods above on v3.
 - `downloadCustomGeo(id)` - Download geo data
 - `updateAllCustomGeo()` - Update all geo data
 
+### Client and inbound routes (3x-ui v3)
+
+- `getInboundTrafficSnapshot(revision)` - Traffic counters of all inbounds, optionally since a revision
+- `getInboundsSlim()` - Inbounds without client details
+- `getInboundOptions()` - Inbound choices for pickers
+- `getAmneziaWgKernelReadiness()` - Whether the host can run AmneziaWG in the kernel
+- `getAllInboundLinks()` - Share links of every client
+- `bulkDeleteInbounds(ids)` - Delete several inbounds
+- `setInboundEnable(id, enable)` - Enable or disable an inbound
+- `setInboundSubSortIndex(id, subSortIndex)` - Set an inbound's position in subscriptions
+- `resetInboundTraffic(id)` - Zero an inbound's traffic counters
+- `deleteAllInboundClients(id)` - Delete every client of an inbound
+- `pushClientTraffics(data)` - Accept traffic totals from a master panel (node sync)
+- `getInboundFallbacks(id)` - Fallback rules of an inbound
+- `setInboundFallbacks(id, fallbacks)` - Replace an inbound's fallback rules
+- `getAttachCandidates(params = {})` - Clients that can be attached to inbounds (sourceId, inboundIds, search, group, page)
+- `getClientByQuery(email)` - One client, for emails that do not fit in a path
+- `getClientsBySubId(subId)` - Clients with a subscription ID
+- `getClientsByTgId(tgId)` - Clients with a Telegram ID
+- `previewClientRenewal(data)` - When a renewal schedule would next apply
+- `updateModernClientByQuery(email, data, options = {})` - Update a client whose email does not fit in a path
+- `deleteModernClientByQuery(email, options = {})` - Delete a client whose email does not fit in a path
+- `setClientExternalLinks(email, externalLinks)` - Replace a client's external links and subscriptions
+- `getWireguardDevices(email)` - A client's WireGuard devices
+- `addWireguardDevice(email, data)` - Add a WireGuard device
+- `setWireguardDeviceLimit(email, limit)` - Set how many WireGuard devices a client may have
+- `updateWireguardDevice(email, deviceId, data)` - Rename or enable a WireGuard device
+- `deleteWireguardDevice(email, deviceId)` - Delete a WireGuard device
+- `deleteOrphanClients()` - Delete clients attached to no inbound
+- `exportClients()` - Every client with credentials, in the form importClients takes
+- `importClients(items)` - Create clients from an exportClients result
+- `bulkEnableModernClients(emails)` - Enable several clients
+- `bulkDisableModernClients(emails)` - Disable several clients
+- `getBulkAttachStatus(id)` - Progress of a background bulk attach
+- `setGroupHosts(name, hostGroupIds)` - Limit a client group to host groups
+- `resetGroupTraffic(name)` - Zero the traffic of a group
+- `getClientHwids(email)` - A client's registered devices
+- `clearClientHwids(email)` - Forget all unblocked devices
+- `deleteClientHwid(email, hwidId)` - Remove one unblocked device
+- `setClientHwidBlocked(email, hwidId, blocked)` - Block or unblock a device
+- `getOnlinesByGuid()` - Online clients per node
+- `getClientIpsByGuid()` - Client IPs per node
+- `getActiveInbounds()` - Inbounds with active clients, per node
+- `getClientUsageHistory(email)` - A client's usage history
+- `generateHappLink(clientId)` - Happ subscription link for a client (by numeric ID)
+
+### Hosts, nodes, settings and API tokens (3x-ui v3)
+
+Host group and node updates replace the whole object, so send every field.
+
+- `getHosts()` - Host groups of all inbounds
+- `getHostsRaw()` - Every host row with its numeric ID
+- `getHostGroup(groupId)` - One host group
+- `getInboundHosts(inboundId)` - Host groups of an inbound
+- `getHostTags()` - Tags used by hosts
+- `addHostGroup(data)` - Add a host group
+- `updateHostGroup(groupId, data)` - Replace a host group
+- `deleteHostGroup(groupId)` - Delete a host group
+- `setHostGroupEnable(groupId, enable)` - Enable or disable a host group
+- `reorderHostGroups(ids)` - Set the order of host groups
+- `bulkAddHostGroups(data)` - Add a host group to several inbounds
+- `bulkSetHostGroupsEnable(ids, enable)` - Enable or disable several host groups
+- `bulkDeleteHostGroups(ids)` - Delete several host groups
+- `getNodeMtlsCa()` - This panel's mTLS certificate authority
+- `trustNodeMtlsCa(caCert)` - Trust a master panel's certificate authority
+- `reloadNodeMtlsClient()` - Reload the mTLS client certificate
+- `getNodeWebCert(id)` - Web certificate paths on a node
+- `getNodeCertFingerprint(data)` - Certificate fingerprint of a node
+- `getRemoteNodeInbounds(data)` - Inbounds of a node from its connection details
+- `restartNodeXray(id)` - Restart Xray on a node
+- `restartNodePanel(id)` - Restart a node's panel
+- `updateNodePanels(ids, dev = false)` - Update the panel on several nodes
+- `getFactoryDefaultSettings()` - Shipped default settings
+- `validateRegex(regex)` - Check a regular expression the way the panel reads it
+- `testSmtp()` - Test the saved SMTP settings
+- `testTelegramBot()` - Send a test Telegram message
+- `getTelegramBotCapabilities()` - What the configured bot can do
+- `testDiscordBot()` - Send a test Discord message
+- `testWechat()` - Send a test WeChat notification
+- `getApiTokens()` - API tokens, without their values
+- `createApiToken(data)` - Create an API token; its value is returned only once
+- `deleteApiToken(id, expectedScope)` - Delete an API token
+- `setApiTokenEnabled(id, enabled, expectedScope)` - Enable or disable an API token
+
 ### Server Management
 
 - `getServerStatus()` - Get CPU, RAM, uptime

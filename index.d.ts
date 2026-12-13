@@ -638,6 +638,162 @@ declare module '3xui-api-client' {
     createBackup(): Promise<any>;
     backupToTgBot(): Promise<any>;
 
+    // --- Client and inbound routes (3x-ui v3) ---
+    /** Traffic counters of all inbounds, optionally since a revision */
+    getInboundTrafficSnapshot(revision?: number): Promise<ModernApiResponse<any>>;
+    /** Inbounds without client details */
+    getInboundsSlim(): Promise<ModernApiResponse<any>>;
+    /** Inbound choices for pickers */
+    getInboundOptions(): Promise<ModernApiResponse<any>>;
+    /** Whether the host can run AmneziaWG in the kernel */
+    getAmneziaWgKernelReadiness(): Promise<ModernApiResponse<any>>;
+    /** Share links of every client */
+    getAllInboundLinks(): Promise<ModernApiResponse<any>>;
+    /** Delete several inbounds */
+    bulkDeleteInbounds(ids: number[]): Promise<ModernApiResponse<any>>;
+    /** Enable or disable an inbound */
+    setInboundEnable(id: number, enable: boolean): Promise<ModernApiResponse<any>>;
+    /** Set an inbound's position in subscriptions */
+    setInboundSubSortIndex(id: number, subSortIndex: number): Promise<ModernApiResponse<any>>;
+    /** Zero an inbound's traffic counters */
+    resetInboundTraffic(id: number): Promise<ModernApiResponse<any>>;
+    /** Delete every client of an inbound */
+    deleteAllInboundClients(id: number): Promise<ModernApiResponse<any>>;
+    /** Accept traffic totals from a master panel (node sync) */
+    pushClientTraffics(data: { masterGuid: string; traffics: unknown[] }): Promise<ModernApiResponse<any>>;
+    /** Fallback rules of an inbound */
+    getInboundFallbacks(id: number): Promise<ModernApiResponse<any>>;
+    /** Replace an inbound's fallback rules */
+    setInboundFallbacks(id: number, fallbacks: object[]): Promise<ModernApiResponse<any>>;
+    /** Clients that can be attached to inbounds (sourceId, inboundIds, search, group, page) */
+    getAttachCandidates(params?: Record<string, unknown>): Promise<ModernApiResponse<any>>;
+    /** One client, for emails that do not fit in a path */
+    getClientByQuery(email: string): Promise<ModernApiResponse<any>>;
+    /** Clients with a subscription ID */
+    getClientsBySubId(subId: string): Promise<ModernApiResponse<any>>;
+    /** Clients with a Telegram ID */
+    getClientsByTgId(tgId: number): Promise<ModernApiResponse<any>>;
+    /** When a renewal schedule would next apply */
+    previewClientRenewal(data: object): Promise<ModernApiResponse<any>>;
+    /** Update a client whose email does not fit in a path */
+    updateModernClientByQuery(email: string, data: object, options?: { inboundIds?: string }): Promise<ModernApiResponse<any>>;
+    /** Delete a client whose email does not fit in a path */
+    deleteModernClientByQuery(email: string, options?: { keepTraffic?: boolean }): Promise<ModernApiResponse<any>>;
+    /** Replace a client's external links and subscriptions */
+    setClientExternalLinks(email: string, externalLinks: object[]): Promise<ModernApiResponse<any>>;
+    /** A client's WireGuard devices */
+    getWireguardDevices(email: string): Promise<ModernApiResponse<any>>;
+    /** Add a WireGuard device */
+    addWireguardDevice(email: string, data: { name: string }): Promise<ModernApiResponse<any>>;
+    /** Set how many WireGuard devices a client may have */
+    setWireguardDeviceLimit(email: string, limit: number): Promise<ModernApiResponse<any>>;
+    /** Rename or enable a WireGuard device */
+    updateWireguardDevice(email: string, deviceId: string, data: { name?: string; enable?: boolean }): Promise<ModernApiResponse<any>>;
+    /** Delete a WireGuard device */
+    deleteWireguardDevice(email: string, deviceId: string): Promise<ModernApiResponse<any>>;
+    /** Delete clients attached to no inbound */
+    deleteOrphanClients(): Promise<ModernApiResponse<any>>;
+    /** Every client with credentials, in the form importClients takes */
+    exportClients(): Promise<ModernApiResponse<any>>;
+    /** Create clients from an exportClients result */
+    importClients(items: object[] | string): Promise<ModernApiResponse<any>>;
+    /** Enable several clients */
+    bulkEnableModernClients(emails: string[]): Promise<ModernApiResponse<any>>;
+    /** Disable several clients */
+    bulkDisableModernClients(emails: string[]): Promise<ModernApiResponse<any>>;
+    /** Progress of a background bulk attach */
+    getBulkAttachStatus(id: string): Promise<ModernApiResponse<any>>;
+    /** Limit a client group to host groups */
+    setGroupHosts(name: string, hostGroupIds: string[]): Promise<ModernApiResponse<any>>;
+    /** Zero the traffic of a group */
+    resetGroupTraffic(name: string): Promise<ModernApiResponse<any>>;
+    /** A client's registered devices */
+    getClientHwids(email: string): Promise<ModernApiResponse<any>>;
+    /** Forget all unblocked devices */
+    clearClientHwids(email: string): Promise<ModernApiResponse<any>>;
+    /** Remove one unblocked device */
+    deleteClientHwid(email: string, hwidId: number): Promise<ModernApiResponse<any>>;
+    /** Block or unblock a device */
+    setClientHwidBlocked(email: string, hwidId: number, blocked: boolean): Promise<ModernApiResponse<any>>;
+    /** Online clients per node */
+    getOnlinesByGuid(): Promise<ModernApiResponse<any>>;
+    /** Client IPs per node */
+    getClientIpsByGuid(): Promise<ModernApiResponse<any>>;
+    /** Inbounds with active clients, per node */
+    getActiveInbounds(): Promise<ModernApiResponse<any>>;
+    /** A client's usage history */
+    getClientUsageHistory(email: string): Promise<ModernApiResponse<any>>;
+    /** Happ subscription link for a client (by numeric ID) */
+    generateHappLink(clientId: number): Promise<ModernApiResponse<any>>;
+
+    // --- Hosts, nodes, settings and API tokens (3x-ui v3) ---
+    /** Host groups of all inbounds */
+    getHosts(): Promise<ModernApiResponse<any>>;
+    /** Every host row with its numeric ID */
+    getHostsRaw(): Promise<ModernApiResponse<any>>;
+    /** One host group */
+    getHostGroup(groupId: string): Promise<ModernApiResponse<any>>;
+    /** Host groups of an inbound */
+    getInboundHosts(inboundId: number): Promise<ModernApiResponse<any>>;
+    /** Tags used by hosts */
+    getHostTags(): Promise<ModernApiResponse<any>>;
+    /** Add a host group */
+    addHostGroup(data: object): Promise<ModernApiResponse<any>>;
+    /** Replace a host group */
+    updateHostGroup(groupId: string, data: object): Promise<ModernApiResponse<any>>;
+    /** Delete a host group */
+    deleteHostGroup(groupId: string): Promise<ModernApiResponse<any>>;
+    /** Enable or disable a host group */
+    setHostGroupEnable(groupId: string, enable: boolean): Promise<ModernApiResponse<any>>;
+    /** Set the order of host groups */
+    reorderHostGroups(ids: string[]): Promise<ModernApiResponse<any>>;
+    /** Add a host group to several inbounds */
+    bulkAddHostGroups(data: object): Promise<ModernApiResponse<any>>;
+    /** Enable or disable several host groups */
+    bulkSetHostGroupsEnable(ids: string[], enable: boolean): Promise<ModernApiResponse<any>>;
+    /** Delete several host groups */
+    bulkDeleteHostGroups(ids: string[]): Promise<ModernApiResponse<any>>;
+    /** This panel's mTLS certificate authority */
+    getNodeMtlsCa(): Promise<ModernApiResponse<any>>;
+    /** Trust a master panel's certificate authority */
+    trustNodeMtlsCa(caCert: string): Promise<ModernApiResponse<any>>;
+    /** Reload the mTLS client certificate */
+    reloadNodeMtlsClient(): Promise<ModernApiResponse<any>>;
+    /** Web certificate paths on a node */
+    getNodeWebCert(id: number): Promise<ModernApiResponse<any>>;
+    /** Certificate fingerprint of a node */
+    getNodeCertFingerprint(data: object): Promise<ModernApiResponse<any>>;
+    /** Inbounds of a node from its connection details */
+    getRemoteNodeInbounds(data: object): Promise<ModernApiResponse<any>>;
+    /** Restart Xray on a node */
+    restartNodeXray(id: number): Promise<ModernApiResponse<any>>;
+    /** Restart a node's panel */
+    restartNodePanel(id: number): Promise<ModernApiResponse<any>>;
+    /** Update the panel on several nodes */
+    updateNodePanels(ids: number[], dev?: boolean): Promise<ModernApiResponse<any>>;
+    /** Shipped default settings */
+    getFactoryDefaultSettings(): Promise<ModernApiResponse<any>>;
+    /** Check a regular expression the way the panel reads it */
+    validateRegex(regex: string): Promise<ModernApiResponse<any>>;
+    /** Test the saved SMTP settings */
+    testSmtp(): Promise<ModernApiResponse<any>>;
+    /** Send a test Telegram message */
+    testTelegramBot(): Promise<ModernApiResponse<any>>;
+    /** What the configured bot can do */
+    getTelegramBotCapabilities(): Promise<ModernApiResponse<any>>;
+    /** Send a test Discord message */
+    testDiscordBot(): Promise<ModernApiResponse<any>>;
+    /** Send a test WeChat notification */
+    testWechat(): Promise<ModernApiResponse<any>>;
+    /** API tokens, without their values */
+    getApiTokens(): Promise<ModernApiResponse<any>>;
+    /** Create an API token; its value is returned only once */
+    createApiToken(data: { name: string; scope?: string; expiresAt?: number }): Promise<ModernApiResponse<any>>;
+    /** Delete an API token */
+    deleteApiToken(id: number, expectedScope?: string): Promise<ModernApiResponse<any>>;
+    /** Enable or disable an API token */
+    setApiTokenEnabled(id: number, enabled: boolean, expectedScope?: string): Promise<ModernApiResponse<any>>;
+
     // Server Management
     getServerStatus(): Promise<any>;
     /**

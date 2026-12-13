@@ -252,7 +252,7 @@ See [PANEL-VERSION-SUPPORT.md](./PANEL-VERSION-SUPPORT.md) for detailed version 
 ### Enhanced Client Management
 
 - `addClientWithCredentials(inboundId, protocol, options)` - Add client with auto-generated credentials
-- `updateClientWithCredentials(clientId, inboundId, options)` - Update client with credential management
+- `updateClientWithCredentials(clientId, inboundId, options)` - Update client with credential management. Set expiry with `expiryTime` (Unix ms) or `expiryDays` (from now), not both; `0` means never
 
 ### Session Management
 

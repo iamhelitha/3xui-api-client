@@ -126,7 +126,7 @@ describe('updateClientWithCredentials', () => {
     let mockApi;
     let clients;
 
-    function mockInboundAndClient(settingsAsObject) {
+    function mockInboundAndClient(settingsAsObject, clientOverrides = {}) {
         const inboundSettings = { clients: [{ id: EXISTING_CLIENT_UUID, email: EXISTING_EMAIL }] };
         mockApi.request.mockImplementation((config) => {
             if (config.method === 'get' && config.url === '/panel/api/inbounds/get/1') {
@@ -139,7 +139,7 @@ describe('updateClientWithCredentials', () => {
             }
             if (config.method === 'get' && config.url === `/panel/api/clients/get/${encodeURIComponent(EXISTING_EMAIL)}`) {
                 return Promise.resolve({
-                    data: { success: true, obj: { client: FULL_CLIENT_RECORD, inboundIds: [1] } }
+                    data: { success: true, obj: { client: { ...FULL_CLIENT_RECORD, ...clientOverrides }, inboundIds: [1] } }
                 });
             }
             if (config.method === 'post' && config.url === `/panel/api/clients/update/${encodeURIComponent(EXISTING_EMAIL)}`) {
@@ -167,6 +167,55 @@ describe('updateClientWithCredentials', () => {
         clients.push(client);
         return client;
     }
+
+    function sentUpdate() {
+        const call = mockApi.request.mock.calls.find(
+            ([config]) => config.method === 'post' && config.url === `/panel/api/clients/update/${encodeURIComponent(EXISTING_EMAIL)}`
+        );
+        return call && call[0].data;
+    }
+
+    describe('expiry', () => {
+        const NOW = 1800000000000;
+        const DAY = 24 * 60 * 60 * 1000;
+        const STORED_EXPIRY = NOW + 5 * DAY;
+
+        beforeEach(() => {
+            jest.spyOn(Date, 'now').mockReturnValue(NOW);
+            mockInboundAndClient(true, { expiryTime: STORED_EXPIRY });
+        });
+
+        afterEach(() => {
+            Date.now.mockRestore();
+        });
+
+        it.each([
+            ['sends expiryTime as given', { expiryTime: NOW + 90 * DAY }, NOW + 90 * DAY],
+            ['sends expiryTime 0 (never)', { expiryTime: 0 }, 0],
+            ['sends a negative expiryTime (starts on first use)', { expiryTime: -30 * DAY }, -30 * DAY],
+            ['counts expiryDays from now', { expiryDays: 30 }, NOW + 30 * DAY],
+            ['treats expiryDays 0 as never', { expiryDays: 0 }, 0],
+            ['keeps the stored expiry when neither is passed', { totalGB: 9 }, STORED_EXPIRY]
+        ])('%s', async (_name, options, expected) => {
+            const result = await createClient().updateClientWithCredentials(EXISTING_CLIENT_UUID, 1, options);
+
+            expect(result.success).toBe(true);
+            expect(sentUpdate().expiryTime).toBe(expected);
+            expect(sentUpdate()).not.toHaveProperty('expiryDays');
+        });
+
+        it.each([
+            ['both expiryTime and expiryDays', { expiryTime: 0, expiryDays: 30 }, /not both/],
+            ['a NaN expiryTime', { expiryTime: NaN }, /must be numbers/],
+            ['a non-numeric expiryDays', { expiryDays: 'soon' }, /must be numbers/]
+        ])('rejects %s without sending an update', async (_name, options, message) => {
+            const result = await createClient().updateClientWithCredentials(EXISTING_CLIENT_UUID, 1, options);
+
+            expect(result.success).toBe(false);
+            expect(result.message).toMatch(message);
+            expect(sentUpdate()).toBeUndefined();
+        });
+    });
 
     it('handles settings returned as an already-parsed object (v3.7.0+)', async () => {
         mockInboundAndClient(true);

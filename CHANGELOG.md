@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- 🔴 **`updateClientWithCredentials` ignored `expiryTime` and `expiryDays: 0` while reporting success** - Only a non-zero `expiryDays` changed the expiry; anything else resent the client's current `expiryTime`. `expiryTime` is now sent as given (`0` = never expires), and `expiryDays: 0` also means never.
+
+### Changed
+- ⚠️ `updateClientWithCredentials` now returns `success: false`, without sending an update, when both `expiryTime` and `expiryDays` are passed (previously `expiryDays` was applied and `expiryTime` dropped) or when either is not a number.
+- 📖 `index.d.ts` declares the new `UpdateClientOptions` type, which adds `expiryDays` to the options of `updateClientWithCredentials`.
+
 ## [3.2.1] - 2026-08-30
 
 ### Fixed

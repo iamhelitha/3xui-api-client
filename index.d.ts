@@ -569,12 +569,19 @@ declare module '3xui-api-client' {
     probeNode(id: number | string): Promise<ModernApiResponse<TestNodeResult>>;
 
     // --- Custom Geo ---
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     getCustomGeos(): Promise<ModernApiResponse<CustomGeoResource[]>>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     getGeoAliases(): Promise<ModernApiResponse<{ geosite: string[] | null; geoip: string[] | null }>>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     addCustomGeo(data: AddCustomGeoPayload): Promise<ModernApiResponse<null>>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     updateCustomGeo(id: string | number, data: AddCustomGeoPayload): Promise<ModernApiResponse<null>>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     deleteCustomGeo(id: string | number): Promise<ModernApiResponse<any>>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     downloadCustomGeo(id: string | number): Promise<ModernApiResponse<any>>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     updateAllCustomGeo(): Promise<ModernApiResponse<{ succeeded: string[] | null; failed: string[] | null }>>;
 
     // ===========================================
@@ -587,20 +594,30 @@ declare module '3xui-api-client' {
     updateInbound(id: number, inboundConfig: InboundConfig): Promise<any>;
     importInbounds(inbounds: InboundConfig | InboundConfig[]): Promise<any[]>;
     getLastOnline(): Promise<any>;
-    /** Raw passthrough — no unit conversion. See {@link ClientConfig}: any `totalGB` in `clientConfig.settings` must already be in bytes. */
+    /**
+     * Raw passthrough — no unit conversion. See {@link ClientConfig}: any `totalGB` in `clientConfig.settings` must already be in bytes.
+     * @deprecated 3x-ui v3 removed this route; it works on v2 panels only.
+     */
     addClient(clientConfig: ClientConfig): Promise<any>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     deleteClient(inboundId: number, clientId: string): Promise<any>;
-    /** Raw passthrough — no unit conversion. See {@link ClientConfig}: any `totalGB` in `clientConfig.settings` must already be in bytes. */
+    /**
+     * Raw passthrough — no unit conversion. See {@link ClientConfig}: any `totalGB` in `clientConfig.settings` must already be in bytes.
+     * @deprecated 3x-ui v3 removed this route; it works on v2 panels only.
+     */
     updateClient(clientId: string, clientConfig: ClientConfig): Promise<any>;
     /**
      * Raw passthrough — no unit conversion.
      * @param trafficConfig.totalGB Data limit in BYTES, not gigabytes (the panel field is named
      *   totalGB but stores bytes). Convert yourself: `gbValue * 1024 ** 3`. For automatic
      *   GB->bytes conversion use `updateClientWithCredentials`/`updateModernClient` instead.
+     * @deprecated 3x-ui v3 removed this route; it works on v2 panels only.
      */
     updateClientTraffic(email: string, trafficConfig: { totalGB?: number; expiryTime?: number }): Promise<any>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     deleteClientByEmail(inboundId: number, email: string): Promise<any>;
     getClientTrafficsByEmail(email: string): Promise<any>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     getClientTrafficsById(id: string): Promise<any>;
     /**
      * Get the list of IP addresses recorded for a client.
@@ -613,7 +630,9 @@ declare module '3xui-api-client' {
     clearClientIps(email: string): Promise<any>;
     resetClientTraffic(inboundId: number, email: string): Promise<any>;
     resetAllTraffics(): Promise<any>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     resetAllClientTraffics(inboundId: number): Promise<any>;
+    /** @deprecated 3x-ui v3 removed this route; it works on v2 panels only. */
     deleteDepletedClients(inboundId: number): Promise<any>;
     getOnlineClients(): Promise<any>;
     createBackup(): Promise<any>;

@@ -473,6 +473,36 @@ class ThreeXUI {
     }
 
     /**
+     * Call the 3x-ui v3 route, falling back to the v2 route on a panel that
+     * does not have it.
+     */
+    async _v3OrV2(v3, v2) {
+        try {
+            return await v3();
+        } catch (error) {
+            if (error.response && error.response.status === 404) {
+                return await v2();
+            }
+            throw error;
+        }
+    }
+
+    /**
+     * Call a route that 3x-ui v3 removed, saying what to use when it is missing
+     * instead of passing on a bare 404.
+     */
+    async _v2Only(call, hint) {
+        try {
+            return await call();
+        } catch (error) {
+            if (error.response && error.response.status === 404) {
+                error.message = `${error.message}. 3x-ui v3 removed this route: ${hint}`;
+            }
+            throw error;
+        }
+    }
+
+    /**
      * Decide whether an error from an authenticated request indicates a lost
      * cookie session that warrants a forced re-login. Different 3x-ui forks
      * reject a stale session with 401, with 404 (the auth-gated route falls
@@ -1157,7 +1187,9 @@ class ThreeXUI {
      * @returns {Promise<Object>} List of custom geos
      */
     getCustomGeos() {
-        return this._request('get', '/panel/api/custom-geo/list');
+        return this._v2Only(
+            () => this._request('get', '/panel/api/custom-geo/list'),
+            'custom geo files are no longer supported by the panel');
     }
 
     /**
@@ -1165,27 +1197,39 @@ class ThreeXUI {
      * @returns {Promise<Object>} Custom geo aliases
      */
     getGeoAliases() {
-        return this._request('get', '/panel/api/custom-geo/aliases');
+        return this._v2Only(
+            () => this._request('get', '/panel/api/custom-geo/aliases'),
+            'custom geo files are no longer supported by the panel');
     }
 
     addCustomGeo(data) {
-        return this._request('post', '/panel/api/custom-geo/add', data);
+        return this._v2Only(
+            () => this._request('post', '/panel/api/custom-geo/add', data),
+            'custom geo files are no longer supported by the panel');
     }
 
     updateCustomGeo(id, data) {
-        return this._request('post', `/panel/api/custom-geo/update/${encodeURIComponent(id)}`, data);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/custom-geo/update/${encodeURIComponent(id)}`, data),
+            'custom geo files are no longer supported by the panel');
     }
 
     deleteCustomGeo(id) {
-        return this._request('post', `/panel/api/custom-geo/delete/${encodeURIComponent(id)}`);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/custom-geo/delete/${encodeURIComponent(id)}`),
+            'custom geo files are no longer supported by the panel');
     }
 
     downloadCustomGeo(id) {
-        return this._request('post', `/panel/api/custom-geo/download/${encodeURIComponent(id)}`);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/custom-geo/download/${encodeURIComponent(id)}`),
+            'custom geo files are no longer supported by the panel');
     }
 
     updateAllCustomGeo() {
-        return this._request('post', '/panel/api/custom-geo/update-all');
+        return this._v2Only(
+            () => this._request('post', '/panel/api/custom-geo/update-all'),
+            'custom geo files are no longer supported by the panel');
     }
 
     // ===========================================
@@ -1239,7 +1283,9 @@ class ThreeXUI {
      * Get last online time for clients
      */
     getLastOnline() {
-        return this._request('post', '/panel/api/inbounds/lastOnline');
+        return this._v3OrV2(
+            () => this._request('post', '/panel/api/clients/lastOnline'),
+            () => this._request('post', '/panel/api/inbounds/lastOnline'));
     }
 
     // Clients
@@ -1254,11 +1300,15 @@ class ThreeXUI {
     addClient(clientConfig) {
         // Validate client configuration for security
         const validatedConfig = InputValidator.validateClientConfig(clientConfig);
-        return this._request('post', '/panel/api/inbounds/addClient', validatedConfig);
+        return this._v2Only(
+            () => this._request('post', '/panel/api/inbounds/addClient', validatedConfig),
+            'use addModernClient');
     }
 
     deleteClient(inboundId, clientId) {
-        return this._request('post', `/panel/api/inbounds/${inboundId}/delClient/${clientId}`);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/inbounds/${inboundId}/delClient/${clientId}`),
+            'use deleteModernClient or detachClientFromInbounds');
     }
 
     /**
@@ -1272,7 +1322,9 @@ class ThreeXUI {
     updateClient(clientId, clientConfig) {
         // Validate client configuration for security
         const validatedConfig = InputValidator.validateClientConfig(clientConfig);
-        return this._request('post', `/panel/api/inbounds/updateClient/${clientId}`, validatedConfig);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/inbounds/updateClient/${clientId}`, validatedConfig),
+            'use updateModernClient');
     }
 
     /**
@@ -1284,7 +1336,9 @@ class ThreeXUI {
      * @param {number} [trafficConfig.expiryTime]
      */
     updateClientTraffic(email, trafficConfig) {
-        return this._request('post', `/panel/api/inbounds/updateClientTraffic/${email}`, trafficConfig);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/inbounds/updateClientTraffic/${email}`, trafficConfig),
+            'use updateModernClient');
     }
 
     /**
@@ -1293,7 +1347,9 @@ class ThreeXUI {
      * @param {string} email - Client email
      */
     deleteClientByEmail(inboundId, email) {
-        return this._request('post', `/panel/api/inbounds/${inboundId}/delClientByEmail/${email}`);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/inbounds/${inboundId}/delClientByEmail/${email}`),
+            'use deleteModernClient or detachClientFromInbounds');
     }
 
     /**
@@ -1325,7 +1381,9 @@ class ThreeXUI {
      * it. Prefer {@link getClientTrafficsByEmail} on modern panels.
      */
     getClientTrafficsById(id) {
-        return this._request('get', `/panel/api/inbounds/getClientTrafficsById/${id}`);
+        return this._v2Only(
+            () => this._request('get', `/panel/api/inbounds/getClientTrafficsById/${id}`),
+            'use getClientTrafficsByEmail');
     }
 
     /**
@@ -1341,7 +1399,9 @@ class ThreeXUI {
      * @returns {Promise<{success: boolean, msg: string, obj: string[]}>}
      */
     async getClientIps(email) {
-        const response = await this._request('post', `/panel/api/inbounds/clientIps/${email}`);
+        const response = await this._v3OrV2(
+            () => this._request('post', `/panel/api/clients/ips/${encodeURIComponent(email)}`),
+            () => this._request('post', `/panel/api/inbounds/clientIps/${email}`));
         return { ...response, obj: this._parseClientIps(response && response.obj) };
     }
 
@@ -1355,7 +1415,8 @@ class ThreeXUI {
      */
     _parseClientIps(obj) {
         if (Array.isArray(obj)) {
-            return obj;
+            // v3 returns { ip, time, node } objects; v2 returns strings.
+            return obj.map((entry) => (entry && typeof entry === 'object' ? entry.ip : entry));
         }
         if (typeof obj === 'string') {
             try {
@@ -1369,12 +1430,16 @@ class ThreeXUI {
     }
 
     clearClientIps(email) {
-        return this._request('post', `/panel/api/inbounds/clearClientIps/${email}`);
+        return this._v3OrV2(
+            () => this._request('post', `/panel/api/clients/clearIps/${encodeURIComponent(email)}`),
+            () => this._request('post', `/panel/api/inbounds/clearClientIps/${email}`));
     }
 
     // Traffic
     resetClientTraffic(inboundId, email) {
-        return this._request('post', `/panel/api/inbounds/${inboundId}/resetClientTraffic/${email}`);
+        return this._v3OrV2(
+            () => this._request('post', `/panel/api/clients/resetTraffic/${encodeURIComponent(email)}`),
+            () => this._request('post', `/panel/api/inbounds/${inboundId}/resetClientTraffic/${email}`));
     }
 
     resetAllTraffics() {
@@ -1382,20 +1447,28 @@ class ThreeXUI {
     }
 
     resetAllClientTraffics(inboundId) {
-        return this._request('post', `/panel/api/inbounds/resetAllClientTraffics/${inboundId}`);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/inbounds/resetAllClientTraffics/${inboundId}`),
+            'use bulkResetTrafficModernClients');
     }
 
     deleteDepletedClients(inboundId) {
-        return this._request('post', `/panel/api/inbounds/delDepletedClients/${inboundId}`);
+        return this._v2Only(
+            () => this._request('post', `/panel/api/inbounds/delDepletedClients/${inboundId}`),
+            'use deleteDepletedModernClients, which covers every inbound');
     }
 
     // System
     getOnlineClients() {
-        return this._request('post', '/panel/api/inbounds/onlines');
+        return this._v3OrV2(
+            () => this._request('post', '/panel/api/clients/onlines'),
+            () => this._request('post', '/panel/api/inbounds/onlines'));
     }
 
     createBackup() {
-        return this._request('get', '/panel/api/inbounds/createbackup');
+        return this._v3OrV2(
+            () => this._request('post', '/panel/api/backuptotgbot'),
+            () => this._request('get', '/panel/api/inbounds/createbackup'));
     }
 
     /**

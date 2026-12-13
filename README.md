@@ -99,8 +99,6 @@ const client = new ThreeXUI('https://your-3xui-server.com', 'username', 'passwor
 - ✅ **Auto-Detection** - Tries modern first, falls back to legacy if needed
 - ✅ **Session Caching** - Detected version is cached for faster subsequent logins
 
-See [PANEL-VERSION-SUPPORT.md](./PANEL-VERSION-SUPPORT.md) for detailed version support documentation.
-
 ## API Methods
 
 ### Client Management (Modern API - v3.x+)
@@ -147,6 +145,13 @@ See [PANEL-VERSION-SUPPORT.md](./PANEL-VERSION-SUPPORT.md) for detailed version 
 
 ### Client Management (Legacy API)
 
+On 3x-ui v3, `getClientIps`, `clearClientIps`, `resetClientTraffic`,
+`getLastOnline`, `getOnlineClients` and `createBackup` use the v3 routes, and
+`getClientTrafficsByEmail` does too. v3 has no route for `addClient`,
+`updateClient`, `deleteClient`, `deleteClientByEmail`, `updateClientTraffic`,
+`getClientTrafficsById`, `resetAllClientTraffics` or `deleteDepletedClients`:
+those work on v2 panels only, so use the modern methods above on v3.
+
 - `addClient(clientConfig)` - Add client
 - `updateClient(clientId, clientConfig)` - Update client
 - `deleteClient(inboundId, clientId)` - Delete client
@@ -184,6 +189,8 @@ See [PANEL-VERSION-SUPPORT.md](./PANEL-VERSION-SUPPORT.md) for detailed version 
 - `probeNode(id)` - Probe node status
 
 ### Custom Geo Management
+
+3x-ui v3 removed custom geo files, so these work on older panels only.
 
 - `getCustomGeos()` - Get custom geo sites/IPs
 - `getGeoAliases()` - Get geo aliases

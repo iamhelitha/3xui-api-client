@@ -1,7 +1,7 @@
 {
   "name": "3xui-api-client",
   "version": "3.3.0",
-  "description": "Node.js API client for the 3x-ui panel (VLESS, VMess, Trojan, Shadowsocks, WireGuard, Reality) with automatic session management, credential generation, and full REST API coverage",
+  "description": "Node.js API client for the 3x-ui panel (VLESS, VMess, Trojan, Shadowsocks, WireGuard, Reality) with automatic session management, credential generation, and coverage of the clients, inbounds, nodes, server and Xray APIs",
   "main": "index.js",
   "types": "index.d.ts",
   "exports": {

@@ -7,26 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-13
+
 ### Added
 - Methods for the 3x-ui v3 client and inbound routes: enable and disable, bulk actions, fallbacks, export and import, WireGuard and HWID devices, external links and more.
 - Methods for host groups, node mTLS and restarts, notification tests and API tokens.
 - Methods for outbound subscriptions, geo data, routing tests and balancers, subscription balancers, REALITY watch, panel updates, certificate hashes and metrics.
 
 ### Fixed
-- `getOnlineClients`, `getLastOnline`, `getClientIps`, `clearClientIps`, `resetClientTraffic` and `createBackup` failed with `404` on 3x-ui v3. They now use the v3 route and fall back to the old one on older panels.
-
-### Changed
-- Methods whose route 3x-ui v3 removed say so, and what to use instead, when they get a `404`. They are marked `@deprecated` in the types.
-
-## [3.3.0] - 2026-12-13
-
-### Fixed
 - 🔴 **`updateClientWithCredentials` ignored `expiryTime` and `expiryDays: 0` while reporting success** - Only a non-zero `expiryDays` changed the expiry; anything else resent the client's current `expiryTime`. `expiryTime` is now sent as given (`0` = never expires), and `expiryDays: 0` also means never.
+- `getOnlineClients`, `getLastOnline`, `getClientIps`, `clearClientIps`, `resetClientTraffic` and `createBackup` failed with `404` on 3x-ui v3. They now use the v3 route and fall back to the old one on older panels.
 
 ### Changed
 - ⚠️ `updateClientWithCredentials` now returns `success: false`, without sending an update, when both `expiryTime` and `expiryDays` are passed (previously `expiryDays` was applied and `expiryTime` dropped) or when either is not a number.
 - 📖 `index.d.ts` declares the new `UpdateClientOptions` type, which adds `expiryDays` to the options of `updateClientWithCredentials`.
 - Releases publish to npm through Trusted Publishing, and `npm test` now runs the unit tests.
+- Methods whose route 3x-ui v3 removed say so, and what to use instead, when they get a `404`. They are marked `@deprecated` in the types.
 
 ## [3.2.1] - 2026-08-30
 

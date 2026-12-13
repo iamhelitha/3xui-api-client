@@ -1977,7 +1977,7 @@ class ThreeXUI {
         return this._request('post', `/panel/api/inbounds/${encodeURIComponent(id)}/fallbacks`, { fallbacks });
     }
 
-    /** Clients that can be attached to inbounds (sourceId, inboundIds, search, group, page) */
+    /** Clients that can be attached to inbounds; needs sourceId or inboundIds (also search, group, page) */
     getAttachCandidates(params = {}) {
         return this._request('get', `/panel/api/clients/attachCandidates${this._query(params)}`);
     }

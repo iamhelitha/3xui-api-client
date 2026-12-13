@@ -215,7 +215,7 @@ those work on v2 panels only, so use the modern methods above on v3.
 - `pushClientTraffics(data)` - Accept traffic totals from a master panel (node sync)
 - `getInboundFallbacks(id)` - Fallback rules of an inbound
 - `setInboundFallbacks(id, fallbacks)` - Replace an inbound's fallback rules
-- `getAttachCandidates(params = {})` - Clients that can be attached to inbounds (sourceId, inboundIds, search, group, page)
+- `getAttachCandidates(params = {})` - Clients that can be attached to inbounds; needs sourceId or inboundIds (also search, group, page)
 - `getClientByQuery(email)` - One client, for emails that do not fit in a path
 - `getClientsBySubId(subId)` - Clients with a subscription ID
 - `getClientsByTgId(tgId)` - Clients with a Telegram ID

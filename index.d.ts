@@ -665,7 +665,7 @@ declare module '3xui-api-client' {
     getInboundFallbacks(id: number): Promise<ModernApiResponse<any>>;
     /** Replace an inbound's fallback rules */
     setInboundFallbacks(id: number, fallbacks: object[]): Promise<ModernApiResponse<any>>;
-    /** Clients that can be attached to inbounds (sourceId, inboundIds, search, group, page) */
+    /** Clients that can be attached to inbounds; needs sourceId or inboundIds (also search, group, page) */
     getAttachCandidates(params?: Record<string, unknown>): Promise<ModernApiResponse<any>>;
     /** One client, for emails that do not fit in a path */
     getClientByQuery(email: string): Promise<ModernApiResponse<any>>;
